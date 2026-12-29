@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AmbuLiink</title>
+<style>
+body{font-family:Arial;margin:0;background:#eef6f0}
+.screen{display:none;padding:20px;max-width:450px;margin:auto}
+.active{display:block}
+.logo{font-size:42px;font-weight:bold;text-align:center;margin:35px 0 5px}
+.red{color:#d32f2f}.green{color:#2e7d32}
+.tag{text-align:center;color:#555;margin-bottom:30px}
+button{width:100%;padding:17px;margin:10px 0;border:0;border-radius:14px;font-size:17px;font-weight:bold;color:#fff;background:#d32f2f;box-shadow:0 3px 8px #0003}
+.call{background:#2e7d32}.grey{background:#666}
+.card{background:#fff;padding:16px;margin:12px 0;border-radius:14px;box-shadow:0 2px 8px #0002}
+input,select{width:100%;padding:14px;margin:7px 0 14px;box-sizing:border-box;border:1px solid #ccc;border-radius:10px;background:#fff}
+label{font-weight:bold;font-size:14px}
+h2{text-align:center}
+.price{color:#2e7d32;font-weight:bold;font-size:20px}
+</style></head><body>
+
+<div id="home" class="screen active">
+<div class="logo">🚑 <span class="red">Ambu</span><span class="green">Liink</span></div>
+<p class="tag">Medical transport, made simple</p>
+<h2>Need Medical Transport?</h2>
+<button onclick="show('form')">REQUEST AMBULANCE</button>
+<button class="call" onclick="location.href='tel:+263775548225'">📞 CALL EMERGENCY</button>
+<p class="tag">Harare • Fast response • Wheelchair & stretcher</p>
+</div>
+
+<div id="form" class="screen">
+<h2>Request Ambulance</h2>
+<label>Patient Name</label><input id="name" placeholder="Full name">
+<label>Phone Number</label><input id="phone" placeholder="07...">
+<label>Pickup Location</label><input id="pickup" placeholder="e.g. Borrowdale, Harare">
+<label>Destination / Hospital</label><input id="dest" placeholder="e.g. Parirenyatwa">
+<label>Date</label><input id="date" type="date">
+<label>Time</label><input id="time" type="time">
+<label>Patient Need</label>
+<select id="need"><option>Wheelchair</option><option>Stretcher</option><option>Oxygen</option><option>Normal Seat</option></select>
+<label>Return Trip?</label>
+<select id="ret"><option>No</option><option>Yes, wait and return</option></select>
+<button onclick="show('choose')">CONTINUE</button>
+<button class="grey" onclick="show('home')">BACK</button>
+</div>
+
+<div id="choose" class="screen">
+<h2>3 Ambulances Nearby</h2>
+<div class="card"><b>ACE Ambulance</b> ★4.8<br><span class="price">$40</span> • 8 mins away<button onclick="send('ACE Ambulance $40')">SELECT</button></div>
+<div class="card"><b>MARS</b> ★4.6<br><span class="price">$38</span> • 12 mins away<button onclick="send('MARS $38')">SELECT</button></div>
+<div class="card"><b>St John</b> ★4.9<br><span class="price">$45</span> • 6 mins away<button onclick="send('St John $45')">SELECT</button></div>
+<button class="grey" onclick="show('form')">BACK</button>
+</div>
+
+<div id="done" class="screen">
+<h2 style="color:#2e7d32;font-size:70px">✓</h2>
+<h2>Request Sent</h2>
+<p style="text-align:center">Thank you. We will call you shortly to confirm.</p>
+<button onclick="show('home')">BACK TO HOME</button>
+</div>
+
+<script>
+let myWhatsApp="263775548225";
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function send(amb){
+let msg=`AmbuLiink Request%0AName: ${name.value}%0APhone: ${phone.value}%0APickup: ${pickup.value}%0ADestination: ${dest.value}%0ADate: ${date.value} ${time.value}%0ANeed: ${need.value}%0AReturn: ${ret.value}%0AAmbulance: ${amb}`;
+window.open(`https://wa.me/${myWhatsApp}?text=${msg}`);show('done')}
+</script></body></html>
