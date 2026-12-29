@@ -64,3 +64,4 @@ function send(amb){
 let msg=`AmbuLiink Request%0AName: ${pname.value}%0APhone: ${phone.value}%0APickup: ${pickup.value}%0ADestination: ${dest.value}%0ADate: ${date.value} ${time.value}%0ANeed: ${need.value}%0AReturn: ${ret.value}%0AAmbulance: ${amb}`;
 window.open(`https://wa.me/${myWhatsApp}?text=${msg}`);show('done')}
 </script></body></html>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('SW.js')}</script>
