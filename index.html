@@ -28,7 +28,7 @@ h2{text-align:center}
 
 <div id="form" class="screen">
 <h2>Request Ambulance</h2>
-<label>Patient Name</label><input id="name" placeholder="Full name">
+<label>Patient Name</label><input id="pname" placeholder="Full name">
 <label>Phone Number</label><input id="phone" placeholder="07...">
 <label>Pickup Location</label><input id="pickup" placeholder="e.g. Borrowdale, Harare">
 <label>Destination / Hospital</label><input id="dest" placeholder="e.g. Parirenyatwa">
@@ -61,6 +61,6 @@ h2{text-align:center}
 let myWhatsApp="263775548225";
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
 function send(amb){
-let msg=`AmbuLiink Request%0AName: ${name.value}%0APhone: ${phone.value}%0APickup: ${pickup.value}%0ADestination: ${dest.value}%0ADate: ${date.value} ${time.value}%0ANeed: ${need.value}%0AReturn: ${ret.value}%0AAmbulance: ${amb}`;
+let msg=`AmbuLiink Request%0AName: ${pname.value}%0APhone: ${phone.value}%0APickup: ${pickup.value}%0ADestination: ${dest.value}%0ADate: ${date.value} ${time.value}%0ANeed: ${need.value}%0AReturn: ${ret.value}%0AAmbulance: ${amb}`;
 window.open(`https://wa.me/${myWhatsApp}?text=${msg}`);show('done')}
 </script></body></html>
