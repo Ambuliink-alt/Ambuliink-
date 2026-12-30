@@ -57,7 +57,7 @@ input,select,textarea{width:100%;padding:13px;margin:6px 0;box-sizing:border-box
 <button onclick="show('home')">Back</button></div>
 
 <script>
-let gpsText="Not shared";
+let gpsText="I will share location pin in Whatsapp next";
 function show(id){document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0)}
 function loc(){navigator.geolocation.getCurrentPosition(p=>{gpsText="https://maps.google.com/?q="+p.coords.latitude+","+p.coords.longitude;document.getElementById('gps').innerText="Location added ✅"},()=>alert("Allow location permission"))}
 function book(){
