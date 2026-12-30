@@ -23,7 +23,7 @@ input,select,textarea{width:100%;padding:13px;margin:6px 0;box-sizing:border-box
 
 <div class="card hidden" id="patient">
 <h2>Patient Booking</h2>
-<input id="name" placeholder="Your name">
+<input id="pname" placeholder="Your name">
 <input id="phone" placeholder="Your phone number">
 <input id="place" placeholder="Pickup place / suburb / landmark">
 <select id="need"><option>Emergency</option><option>Accident</option><option>Labour / Pregnancy</option><option>Sick patient transfer</option><option>Other</option></select>
@@ -61,7 +61,7 @@ let gpsText="Not shared";
 function show(id){document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0)}
 function loc(){navigator.geolocation.getCurrentPosition(p=>{gpsText="https://maps.google.com/?q="+p.coords.latitude+","+p.coords.longitude;document.getElementById('gps').innerText="Location added ✅"},()=>alert("Allow location permission"))}
 function book(){
-let m=`🚨 AMBULIINK BOOKING%0AName: ${name.value}%0APhone: ${phone.value}%0APickup: ${place.value}%0ANeed: ${need.value}%0AHospital: ${hospital.value}%0ANote: ${note.value}%0ALocation: ${gpsText}`;
+let m=`🚨 AMBULIINK BOOKING%0AName: ${pname.value}%0APhone: ${phone.value}%0APickup: ${place.value}%0ANeed: ${need.value}%0AHospital: ${hospital.value}%0ANote: ${note.value}%0ALocation: ${gpsText}`;
 location.href="https://wa.me/263775548225?text="+m}
 function driver(){
 let m=`🚑 DRIVER STATUS%0AName: ${dname.value}%0APlate: ${dplate.value}%0AStatus: ${dstatus.value}`;
