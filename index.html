@@ -1,67 +1,69 @@
 <!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AmbuLiink</title>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ambuliink</title>
 <style>
-body{font-family:Arial;margin:0;background:#eef6f0}
-.screen{display:none;padding:20px;max-width:450px;margin:auto}
-.active{display:block}
-.logo{font-size:42px;font-weight:bold;text-align:center;margin:35px 0 5px}
-.red{color:#d32f2f}.green{color:#2e7d32}
-.tag{text-align:center;color:#555;margin-bottom:30px}
-button{width:100%;padding:17px;margin:10px 0;border:0;border-radius:14px;font-size:17px;font-weight:bold;color:#fff;background:#d32f2f;box-shadow:0 3px 8px #0003}
-.call{background:#2e7d32}.grey{background:#666}
-.card{background:#fff;padding:16px;margin:12px 0;border-radius:14px;box-shadow:0 2px 8px #0002}
-input,select{width:100%;padding:14px;margin:7px 0 14px;box-sizing:border-box;border:1px solid #ccc;border-radius:10px;background:#fff}
-label{font-weight:bold;font-size:14px}
-h2{text-align:center}
-.price{color:#2e7d32;font-weight:bold;font-size:20px}
+body{font-family:Arial;margin:0;background:#f4f6f8;color:#111}
+header{background:#d90429;color:#fff;padding:18px;text-align:center}
+h1{margin:0}.card{background:#fff;margin:14px;padding:16px;border-radius:14px}
+button{width:100%;padding:15px;margin:7px 0;border:0;border-radius:10px;font-size:17px;font-weight:bold}
+.red{background:#d90429;color:#fff}.dark{background:#111;color:#fff}.green{background:#25D366;color:#fff}
+input,select,textarea{width:100%;padding:13px;margin:6px 0;box-sizing:border-box;border:1px solid #ccc;border-radius:9px;font-size:16px}
+.hidden{display:none}small{color:#555}
 </style></head><body>
+<header><h1>🚑 Ambuliink</h1><p>Ambulance help, fast in Harare</p></header>
 
-<div id="home" class="screen active">
-<div class="logo">🚑 <span class="red">Ambu</span><span class="green">Liink</span></div>
-<p class="tag">Medical transport, made simple</p>
-<h2>Need Medical Transport?</h2>
-<button onclick="show('form')">REQUEST AMBULANCE</button>
-<button class="call" onclick="location.href='tel:+263775548225'">📞 CALL EMERGENCY</button>
-<p class="tag">Harare • Fast response • Wheelchair & stretcher</p>
+<div class="card" id="home">
+<button class="red" onclick="show('patient')">🚨 I NEED AN AMBULANCE</button>
+<button class="dark" onclick="show('driver')">🚑 I AM A DRIVER</button>
+<button onclick="show('hospitals')">🏥 Hospitals</button>
+<button onclick="show('prices')">💵 Prices</button>
+<button onclick="show('firstaid')">⛑️ First Aid</button>
 </div>
 
-<div id="form" class="screen">
-<h2>Request Ambulance</h2>
-<label>Patient Name</label><input id="pname" placeholder="Full name">
-<label>Phone Number</label><input id="phone" placeholder="07...">
-<label>Pickup Location</label><input id="pickup" placeholder="e.g. Borrowdale, Harare">
-<label>Destination / Hospital</label><input id="dest" placeholder="e.g. Parirenyatwa">
-<label>Date</label><input id="date" type="date">
-<label>Time</label><input id="time" type="time">
-<label>Patient Need</label>
-<select id="need"><option>Wheelchair</option><option>Stretcher</option><option>Oxygen</option><option>Normal Seat</option></select>
-<label>Return Trip?</label>
-<select id="ret"><option>No</option><option>Yes, wait and return</option></select>
-<button onclick="show('choose')">CONTINUE</button>
-<button class="grey" onclick="show('home')">BACK</button>
+<div class="card hidden" id="patient">
+<h2>Patient Booking</h2>
+<input id="name" placeholder="Your name">
+<input id="phone" placeholder="Your phone number">
+<input id="place" placeholder="Pickup place / suburb / landmark">
+<select id="need"><option>Emergency</option><option>Accident</option><option>Labour / Pregnancy</option><option>Sick patient transfer</option><option>Other</option></select>
+<select id="hospital"><option>Nearest hospital</option><option>Parirenyatwa Hospital</option><option>Sally Mugabe Hospital</option><option>Chitungwiza Hospital</option><option>Avenues Clinic</option><option>West End Hospital</option><option>Other</option></select>
+<textarea id="note" placeholder="What happened?"></textarea>
+<button class="green" onclick="book()">Send Booking on WhatsApp</button>
+<button onclick="loc()">📍 Add My Location</button>
+<p id="gps"><small>Location not added yet</small></p>
+<button onclick="show('home')">Back</button>
 </div>
 
-<div id="choose" class="screen">
-<h2>3 Ambulances Nearby</h2>
-<div class="card"><b>ACE Ambulance</b> ★4.8<br><span class="price">$40</span> • 8 mins away<button onclick="send('ACE Ambulance $40')">SELECT</button></div>
-<div class="card"><b>MARS</b> ★4.6<br><span class="price">$38</span> • 12 mins away<button onclick="send('MARS $38')">SELECT</button></div>
-<div class="card"><b>St John</b> ★4.9<br><span class="price">$45</span> • 6 mins away<button onclick="send('St John $45')">SELECT</button></div>
-<button class="grey" onclick="show('form')">BACK</button>
+<div class="card hidden" id="driver">
+<h2>Driver</h2>
+<input id="dname" placeholder="Driver name">
+<input id="dplate" placeholder="Ambulance plate number">
+<select id="dstatus"><option>Available</option><option>Busy</option><option>Off duty</option></select>
+<button class="green" onclick="driver()">Send Status on WhatsApp</button>
+<button onclick="show('home')">Back</button>
 </div>
 
-<div id="done" class="screen">
-<h2 style="color:#2e7d32;font-size:70px">✓</h2>
-<h2>Request Sent</h2>
-<p style="text-align:center">Thank you. We will call you shortly to confirm.</p>
-<button onclick="show('home')">BACK TO HOME</button>
-</div>
+<div class="card hidden" id="hospitals"><h2>Hospitals</h2>
+<p>🏥 Parirenyatwa Hospital<br>🏥 Sally Mugabe Hospital<br>🏥 Chitungwiza Hospital<br>🏥 Avenues Clinic<br>🏥 West End Hospital</p>
+<button onclick="show('home')">Back</button></div>
+
+<div class="card hidden" id="prices"><h2>Prices</h2>
+<p>Harare local trip: <b>Ask dispatch</b><br>Outside Harare: <b>Per km, ask dispatch</b><br><small>Price confirmed on WhatsApp before trip.</small></p>
+<button onclick="show('home')">Back</button></div>
+
+<div class="card hidden" id="firstaid"><h2>First Aid</h2>
+<p><b>Bleeding:</b> Press clean cloth hard on wound.<br><b>Unconscious:</b> Check breathing, turn on side.<br><b>Accident:</b> Don't move neck/back unless danger.<br><b>Choking:</b> Encourage cough, back blows.</p>
+<button onclick="show('home')">Back</button></div>
 
 <script>
-let myWhatsApp="263775548225";
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
-function send(amb){
-let msg=`AmbuLiink Request%0AName: ${pname.value}%0APhone: ${phone.value}%0APickup: ${pickup.value}%0ADestination: ${dest.value}%0ADate: ${date.value} ${time.value}%0ANeed: ${need.value}%0AReturn: ${ret.value}%0AAmbulance: ${amb}`;
-window.open(`https://wa.me/${myWhatsApp}?text=${msg}`);show('done')}
+let gpsText="Not shared";
+function show(id){document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0)}
+function loc(){navigator.geolocation.getCurrentPosition(p=>{gpsText="https://maps.google.com/?q="+p.coords.latitude+","+p.coords.longitude;document.getElementById('gps').innerText="Location added ✅"},()=>alert("Allow location permission"))}
+function book(){
+let m=`🚨 AMBULIINK BOOKING%0AName: ${name.value}%0APhone: ${phone.value}%0APickup: ${place.value}%0ANeed: ${need.value}%0AHospital: ${hospital.value}%0ANote: ${note.value}%0ALocation: ${gpsText}`;
+location.href="https://wa.me/263775548225?text="+m}
+function driver(){
+let m=`🚑 DRIVER STATUS%0AName: ${dname.value}%0APlate: ${dplate.value}%0AStatus: ${dstatus.value}`;
+location.href="https://wa.me/263775548225?text="+m}
 </script></body></html>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('SW.js')}</script>
